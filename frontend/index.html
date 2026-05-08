@@ -1,0 +1,56 @@
+<!-- Frontend placeholder -->
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Blockchain Certificate Verification</title>
+</head>
+<body>
+
+<h2>Upload Certificate (Admin)</h2>
+<input id="cid" placeholder="Certificate ID"><br>
+<input id="name" placeholder="Student Name"><br>
+<input id="course" placeholder="Course"><br>
+<input id="hash" placeholder="Certificate Hash"><br>
+<button onclick="upload()">Upload</button>
+
+<hr>
+
+<h2>Verify Certificate (Company)</h2>
+<input id="vcid" placeholder="Certificate ID"><br>
+<input id="vhash" placeholder="Certificate Hash"><br>
+<button onclick="verify()">Verify</button>
+
+<p id="result"></p>
+
+<script>
+async function upload() {
+  await fetch("http://localhost:3000/upload", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      certId: cid.value,
+      name: name.value,
+      course: course.value,
+      hash: hash.value
+    })
+  });
+  alert("Certificate Uploaded");
+}
+
+async function verify() {
+  const res = await fetch("http://localhost:3000/verify", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      certId: vcid.value,
+      hash: vhash.value
+    })
+  });
+
+  const data = await res.json();
+  result.innerText = data.valid ? "✅ Valid Certificate" : "❌ Fake Certificate";
+}
+</script>
+
+</body>
+</html>
